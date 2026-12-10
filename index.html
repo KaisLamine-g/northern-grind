@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Northern Grind Coffee Roasters - a Vue.js 3 front-end project">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Northern Grind Coffee Roasters | Vue.js Project</title>
+</head>
+
+<body>
+    <!--
+        LESSON 2 - Creating the Vue App:
+        ********************************
+        The whole page lives inside <div id="app">, so Vue controls the header (mobile menu),
+        the product section, the cart and the footer.
+        The app itself is created in "js/main.js" and mounted at the bottom of this page.
+    -->
+    <div id="app" class="wrapper" v-cloak>
+
+        <!-- ===================== HEADER + RESPONSIVE NAV ===================== -->
+        <header class="site-header">
+            <a href="#home" class="brand">
+                <!-- LESSON 3 - Attribute Binding: ":src" and ":alt" are bound to data properties -->
+                <img :src="logo" :alt="brand + ' logo'" class="brand-logo">
+                <span>{{ brand }}</span>
+            </a>
+
+            <!-- LESSON 6 - Event Handling: toggles the mobile menu -->
+            <button class="menu-toggle" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen"
+                aria-controls="main-nav">
+                <span class="sr-only">Menu</span>
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </button>
+
+            <!-- LESSON 7 - Class Binding: the "open" class is added only when menuOpen is true -->
+            <nav id="main-nav" class="main-nav" :class="{ open: menuOpen }">
+                <ul>
+                    <!-- LESSON 5 - List Rendering: the menu links come from an array of objects -->
+                    <li v-for="link in navLinks" :key="link.href">
+                        <a :href="link.href" @click="menuOpen = false">{{ link.text }}</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!--
+                LESSON 10 - Communicating Events:
+                The cart lives in the ROOT app (main.js). The product component sends it
+                "add-to-cart" / "remove-from-cart" events and the root updates this array.
+            -->
+            <div class="cart" :class="{ 'cart-bump': cartBump }" title="Items in cart">
+                &#9749; Cart ({{ cart.length }})
+            </div>
+        </header>
+
+        <!-- ===================== HERO ===================== -->
+        <section id="home" class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">Small-batch &middot; Roasted in Ontario</p>
+                <h1>Fresh coffee, roasted every Monday.</h1>
+                <p>We source green beans from small farms and roast them in tiny batches, so every bag you open
+                    still smells like the roastery.</p>
+                <a href="#shop" class="button">Shop the blend</a>
+            </div>
+        </section>
+
+        <!-- ===================== SHOP (the Vue Mastery lessons) ===================== -->
+        <main id="shop" class="main-content">
+            <!-- LESSON 6 - Event Handling: switch member status to see the "premium" prop change -->
+            <div class="member-toggle">
+                <label class="switch">
+                    <input type="checkbox" v-model="premium">
+                    <span class="slider"></span>
+                </label>
+                <span>Bean Club member <small>(free shipping)</small></span>
+            </div>
+
+            <!--
+                LESSON 9 - Components & Props:
+                ******************************
+                <product-display> is our own component (js/components/ProductDisplay.js).
+                We pass data down to it with props:
+                    :premium="premium"  => a Boolean (is the visitor a Bean Club member?)
+                    :cart="cart"        => the current cart, so the component can count its own items
+                And we listen for the events it emits (Lesson 10):
+                    @add-to-cart / @remove-from-cart
+            -->
+            <product-display :premium="premium" :cart="cart" @add-to-cart="updateCart"
+                @remove-from-cart="removeFromCart">
+            </product-display>
+        </main>
+
+        <!-- ===================== ASIDE ===================== -->
+        <aside id="about" class="main-sidebar">
+            <h2>Why Northern Grind?</h2>
+            <dl>
+                <!-- LESSON 5 - List Rendering with an array of objects -->
+                <template v-for="reason in reasons" :key="reason.title">
+                    <dt>{{ reason.title }}</dt>
+                    <dd>{{ reason.text }}</dd>
+                </template>
+            </dl>
+
+            <h2 id="brew">Brew guide</h2>
+            <ol class="brew-steps">
+                <li v-for="(step, index) in brewSteps" :key="index">{{ step }}</li>
+            </ol>
+        </aside>
+
+        <footer id="contact" class="site-footer">
+            <p>&copy; {{ year }} {{ brand }} &middot; Vue.js 3 Final Project</p>
+            <p class="small">A fictional store made for a school project. The logo is an original SVG drawing; the bag pictures are product mockups made for this project.</p>
+        </footer>
+    </div>
+
+    <!-- 1. Calling the Vue Framework using CDN (same approach as the class examples): -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- 2. Our Vue application (creates "app" but does NOT mount it yet): -->
+    <script src="js/main.js"></script>
+
+    <!-- 3. Our components (they register themselves on "app" with app.component()): -->
+    <script src="js/components/ProductDetails.js"></script>
+    <script src="js/components/ReviewForm.js"></script>
+    <script src="js/components/ReviewList.js"></script>
+    <script src="js/components/ProductDisplay.js"></script>
+
+    <!-- 4. Mounting our Vue application to the HTML DOM (always LAST, after the components): -->
+    <script>
+        const mountedApp = app.mount('#app');
+    </script>
+</body>
+
+</html>
