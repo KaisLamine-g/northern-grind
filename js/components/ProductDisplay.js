@@ -158,9 +158,9 @@ app.component('product-display', {
             ],
             // Each roast has its own id, color, image, stock quantity and price
             variants: [
-                { id: 2001, roast: 'Light Roast', color: '#d9b77e', image: './img/bag-light.jpg', quantity: 50, price: 18.5 },
-                { id: 2002, roast: 'Medium Roast', color: '#9a6235', image: './img/bag-medium.jpg', quantity: 7, price: 19 },
-                { id: 2003, roast: 'Dark Roast', color: '#3b2416', image: './img/bag-dark.jpg', quantity: 0, price: 19.5 }
+                { id: 2001, roast: 'Light Roast', color: '#d9b77e', image: './img/bag-light.webp', quantity: 50, price: 18.5 },
+                { id: 2002, roast: 'Medium Roast', color: '#9a6235', image: './img/bag-medium.webp', quantity: 7, price: 19 },
+                { id: 2003, roast: 'Dark Roast', color: '#3b2416', image: './img/bag-dark.webp', quantity: 0, price: 19.5 }
             ],
             reviews: []
         }
